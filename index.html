@@ -496,10 +496,16 @@
   .dphint{margin:2px 0 12px;text-align:center;font-size:13.5px;font-weight:800;color:#64748b;letter-spacing:-.02em}
   .dpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;max-width:760px;margin:0 auto}
   .dpcard{
+    position:relative;
     display:flex;flex-direction:column;gap:7px;padding:9px 9px 11px;background:#fff;border-radius:24px;
     transition:transform .12s ease;box-shadow:0 5px 0 rgba(30,41,59,.06),0 12px 26px rgba(30,41,59,.08);
   }
   .dpcard:active{transform:scale(.955)}
+  .dpnum{
+    position:absolute;top:15px;left:15px;z-index:2;min-width:22px;height:22px;padding:0 6px;
+    display:grid;place-items:center;border-radius:999px;background:rgba(30,41,59,.62);
+    font-size:11.5px;font-weight:900;color:#fff;letter-spacing:-.02em;
+  }
   .dpthumb{display:block;width:100%;aspect-ratio:400/340;border-radius:15px;overflow:hidden;background:#eef6ff}
   .dpthumb svg{display:block;width:100%;height:100%}
   .dpmeta{display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -1057,7 +1063,7 @@
     <div class="stitle">🔍 틀린 그림 찾기</div>
   </div>
   <div class="dpwrap">
-    <p class="dphint">찾고 싶은 그림을 톡 눌러요!</p>
+    <p class="dphint" id="gDiffHintText">찾고 싶은 그림을 톡 눌러요!</p>
     <div class="dpgrid" id="gDiffGrid"></div>
   </div>
 </div>
@@ -5295,7 +5301,569 @@
          a: '<g><path d="M138 152 C 106 156 88 130 102 110 C 116 90 138 110 138 134 Z" fill="#f9a8d4"/><path d="M142 152 C 174 156 192 130 178 110 C 164 90 142 110 142 134 Z" fill="#f9a8d4"/><path d="M138 156 C 108 160 100 182 116 188 C 132 194 138 176 138 164 Z" fill="#fbcfe8"/><path d="M142 156 C 172 160 180 182 164 188 C 148 194 142 176 142 164 Z" fill="#fbcfe8"/><ellipse cx="140" cy="152" rx="4.6" ry="19" fill="#7c3aed" stroke="none"/><path d="M137 136 q -9 -13 -16 -15 M143 136 q 9 -13 16 -15" stroke="#7c3aed" stroke-width="2.6" fill="none"/></g>',
          b: '<g><path d="M138 152 C 106 156 88 130 102 110 C 116 90 138 110 138 134 Z" fill="#fde047"/><path d="M142 152 C 174 156 192 130 178 110 C 164 90 142 110 142 134 Z" fill="#fde047"/><path d="M138 156 C 108 160 100 182 116 188 C 132 194 138 176 138 164 Z" fill="#fef3c7"/><path d="M142 156 C 172 160 180 182 164 188 C 148 194 142 176 142 164 Z" fill="#fef3c7"/><ellipse cx="140" cy="152" rx="4.6" ry="19" fill="#7c3aed" stroke="none"/><path d="M137 136 q -9 -13 -16 -15 M143 136 q 9 -13 16 -15" stroke="#7c3aed" stroke-width="2.6" fill="none"/></g>'}
       ]
-    }
+    },
+  /* 6. 상어와 물고기 */
+  {
+    id: 'shark', title: '상어와 물고기', emoji: '🦈',
+    base:
+      '<rect width="400" height="340" fill="#c8f3fe"/>' +
+      '<path d="M0 128 q 50 -14 100 0 t 100 0 t 100 0 t 100 0 V340 H0 Z" fill="#8ad9f2"/>' +
+      '<path d="M0 296 q 60 -24 120 0 t 120 0 t 120 0 L400 340 H0 Z" fill="#ffe6ab"/>' +
+      '<path d="M356 340 q 10 -46 -6 -70" fill="none" stroke="#2fae72" stroke-width="13" stroke-linecap="round"/>' +
+      '<path d="M330 340 q -6 -34 6 -52" fill="none" stroke="#48cf8a" stroke-width="10" stroke-linecap="round"/>' +
+      '<g>' +
+        '<path d="M296 186 l 40 -30 v 60 z" fill="#78c4ec"/>' +
+        '<ellipse cx="196" cy="186" rx="96" ry="46" fill="#93d3f2"/>' +
+        '<path d="M188 140 q 18 -38 40 -4" fill="#6fb8e2"/>' +
+        '<path d="M150 220 q 24 22 54 4 q -30 -18 -54 -4 Z" fill="#bfe7fa"/>' +
+        '<path d="M120 206 q -16 22 4 32 q 14 -14 -4 -32 Z" fill="#6fb8e2"/>' +
+        '<circle cx="243" cy="172" r="10" fill="#ffffff" stroke="none"/><circle cx="246" cy="173" r="5" fill="#1e293b" stroke="none"/>' +
+        '<path d="M264 192 q 12 8 24 2" fill="none"/>' +
+        '<g fill="none" stroke="#4a90bb" stroke-width="3"><path d="M210 176 q 6 8 0 16"/><path d="M222 174 q 6 8 0 18"/></g>' +
+      '</g>',
+    diffs: [
+      {x: 64, y: 78, r: 34,
+       a: '<g fill="#ffffff" stroke="#7dd3fc" opacity=".9"><circle cx="54" cy="86" r="10"/><circle cx="76" cy="62" r="6"/><circle cx="70" cy="104" r="5"/></g>',
+       b: '<g fill="#ffffff" stroke="#7dd3fc" opacity=".9"><circle cx="54" cy="86" r="10"/></g>'},
+      {x: 110, y: 262, r: 32,
+       a: '<g><path d="M136 262 l 20 -13 v 26 z" fill="#ff9f43"/><ellipse cx="112" cy="262" rx="28" ry="17" fill="#ffb86b"/><circle cx="100" cy="258" r="3.6" fill="#1e293b" stroke="none"/></g>',
+       b: '<g><path d="M136 262 l 20 -13 v 26 z" fill="#9a6bf0"/><ellipse cx="112" cy="262" rx="28" ry="17" fill="#b78bff"/><circle cx="100" cy="258" r="3.6" fill="#1e293b" stroke="none"/></g>'},
+      {x: 318, y: 312, r: 24,
+       a: '<path d="M318 294 l 7 14 l 15 2 l -11 11 l 3 15 l -14 -7 l -14 7 l 3 -15 l -11 -11 l 15 -2 Z" fill="#ff6b6b" stroke="none"/>',
+       b: '<path d="M318 294 l 7 14 l 15 2 l -11 11 l 3 15 l -14 -7 l -14 7 l 3 -15 l -11 -11 l 15 -2 Z" fill="#ffd93b" stroke="none"/>'},
+      {x: 44, y: 300, r: 32,
+       a: '<path d="M44 340 q -12 -40 8 -60 q 10 -12 0 -22" fill="none" stroke="#33a86b" stroke-width="13" stroke-linecap="round"/>',
+       b: ''}
+    ]
+  },
+
+  /* 7. 요정 공주 성 */
+  {
+    id: 'castle', title: '요정 공주 성', emoji: '🏰',
+    base:
+      '<rect width="400" height="340" fill="#ffe9f6"/>' +
+      '<path d="M0 272 q 74 -56 152 -8 q 62 40 132 -10 q 58 -36 116 4 V340 H0 Z" fill="#a7e88a"/>' +
+      '<path d="M0 312 q 90 -26 190 -2 q 100 24 210 -8 V340 H0 Z" fill="#86d86e"/>' +
+      '<rect x="148" y="152" width="104" height="126" fill="#fde3f4"/>' +
+      '<rect x="118" y="122" width="34" height="156" fill="#fff3fa"/>' +
+      '<rect x="248" y="122" width="34" height="156" fill="#fff3fa"/>' +
+      '<rect x="176" y="96" width="48" height="62" fill="#fff3fa"/>' +
+      '<path d="M110 124 l 25 -48 l 25 48 Z" fill="#c084fc"/>' +
+      '<path d="M240 124 l 25 -48 l 25 48 Z" fill="#c084fc"/>' +
+      '<path d="M168 98 l 32 -56 l 32 56 Z" fill="#a855f7"/>' +
+      '<path d="M200 42 v-14" stroke="#a855f7" stroke-width="3"/>' +
+      '<path d="M186 278 v-40 a 14 14 0 0 1 28 0 v40 Z" fill="#b06ab3"/>' +
+      '<path d="M124 150 v-18 a 11 11 0 0 1 22 0 v18 Z" fill="#9ad8f7"/>' +
+      '<path d="M254 150 v-18 a 11 11 0 0 1 22 0 v18 Z" fill="#9ad8f7"/>' +
+      '<path d="M186 278 h 28 l 26 62 h -80 Z" fill="#f4e2c4"/>' +
+      '<path d="M84 300 v-26" stroke="#2f9e44" stroke-width="5"/>' +
+      '<path d="M70 286 q 0 -16 14 -16 q 14 0 14 16 q -14 9 -28 0 Z" fill="#f472b6"/>',
+    diffs: [
+      {x: 214, y: 26, r: 30,
+       a: '<path d="M202 18 h32 l -9 9 l 9 9 h -32 Z" fill="#f472b6"/>',
+       b: '<path d="M202 18 h32 l -9 9 l 9 9 h -32 Z" fill="#38bdf8"/>'},
+      {x: 106, y: 58, r: 36,
+       a: '<g fill="#ffffff"><ellipse cx="106" cy="60" rx="34" ry="18"/><ellipse cx="82" cy="68" rx="19" ry="12"/><ellipse cx="132" cy="66" rx="17" ry="11"/></g>',
+       b: ''},
+      {x: 200, y: 192, r: 26,
+       a: '<path d="M187 200 v-18 a 13 13 0 0 1 26 0 v18 Z" fill="#9ad8f7"/>',
+       b: '<path d="M187 200 v-18 a 13 13 0 0 1 26 0 v18 Z" fill="#fbbf24"/>'},
+      {x: 330, y: 292, r: 28,
+       a: '<g><path d="M330 306 v-30" stroke="#2f9e44" stroke-width="5"/><g fill="#ffd93b"><circle cx="330" cy="268" r="7"/><circle cx="321" cy="276" r="7"/><circle cx="339" cy="276" r="7"/><circle cx="330" cy="284" r="7"/></g><circle cx="330" cy="276" r="5" fill="#f97316" stroke="none"/></g>',
+       b: '<g><path d="M330 306 v-30" stroke="#2f9e44" stroke-width="5"/><g fill="#f472b6"><circle cx="330" cy="268" r="7"/><circle cx="321" cy="276" r="7"/><circle cx="339" cy="276" r="7"/><circle cx="330" cy="284" r="7"/></g><circle cx="330" cy="276" r="5" fill="#fde047" stroke="none"/></g>'}
+    ]
+  },
+
+  /* 8. 소방차 출동 */
+  {
+    id: 'fire', title: '소방차 출동', emoji: '🚒',
+    base:
+      '<rect width="400" height="340" fill="#e8f4ff"/>' +
+      '<rect y="214" width="400" height="126" fill="#dbe3ee"/>' +
+      '<rect y="256" width="400" height="84" fill="#94a3b8"/>' +
+      '<rect y="256" width="400" height="6" fill="#cbd5e1"/>' +
+      '<g stroke="#f1f5f9" stroke-width="6" stroke-linecap="round"><path d="M30 302 h40"/><path d="M120 302 h40"/><path d="M210 302 h40"/><path d="M300 302 h40"/></g>' +
+      '<rect x="146" y="152" width="192" height="78" rx="10" fill="#ef4444"/>' +
+      '<rect x="76" y="166" width="78" height="64" rx="10" fill="#ef4444"/>' +
+      '<rect x="86" y="174" width="52" height="30" rx="6" fill="#bfe9ff"/>' +
+      '<rect x="146" y="198" width="192" height="12" fill="#fde047"/>' +
+      '<circle cx="116" cy="234" r="22" fill="#334155"/><circle cx="116" cy="234" r="9" fill="#cbd5e1"/>' +
+      '<circle cx="290" cy="234" r="22" fill="#334155"/><circle cx="290" cy="234" r="9" fill="#cbd5e1"/>' +
+      '<g stroke="#94a3b8" stroke-width="5" stroke-linecap="round">' +
+        '<path d="M204 146 L304 124"/><path d="M208 160 L308 138"/>' +
+        '<path d="M216 143 v14"/><path d="M240 138 v14"/><path d="M264 133 v14"/><path d="M288 128 v14"/>' +
+      '</g>' +
+      '<path d="M96 168 v-6 a 14 8 0 0 1 28 0 v6 Z" fill="#e2e8f0"/>',
+    diffs: [
+      {x: 110, y: 150, r: 24,
+       a: '<rect x="94" y="136" width="30" height="16" rx="8" fill="#60a5fa"/>',
+       b: '<rect x="94" y="136" width="30" height="16" rx="8" fill="#facc15"/>'},
+      {x: 86, y: 56, r: 36,
+       a: '<g fill="#ffffff"><ellipse cx="86" cy="58" rx="34" ry="18"/><ellipse cx="62" cy="66" rx="19" ry="12"/><ellipse cx="112" cy="64" rx="17" ry="11"/></g>',
+       b: ''},
+      {x: 226, y: 168, r: 26,
+       a: '<rect x="206" y="160" width="42" height="26" rx="5" fill="#fecdd3"/>',
+       b: ''},
+      {x: 356, y: 270, r: 30,
+       a: '<g><rect x="346" y="256" width="20" height="26" rx="6" fill="#ef4444"/><path d="M348 256 h16" stroke="#b91c1c" stroke-width="6" stroke-linecap="round"/><circle cx="356" cy="264" r="4" fill="#ffffff" stroke="none"/><path d="M340 282 h32" stroke="#b91c1c" stroke-width="5"/></g>',
+       b: ''}
+    ]
+  },
+
+  /* 9. 과일 가게 */
+  {
+    id: 'fruit', title: '과일 가게', emoji: '🍎',
+    base:
+      '<rect width="400" height="340" fill="#fffbf0"/>' +
+      '<rect y="292" width="400" height="48" fill="#ecd9b6"/>' +
+      '<rect x="50" y="44" width="300" height="42" fill="#ef476f"/>' +
+      '<g fill="#fff1f5"><rect x="86" y="44" width="24" height="42"/><rect x="150" y="44" width="24" height="42"/><rect x="214" y="44" width="24" height="42"/><rect x="278" y="44" width="24" height="42"/></g>' +
+      '<g fill="#ef476f"><circle cx="62" cy="86" r="12"/><circle cx="98" cy="86" r="12"/><circle cx="134" cy="86" r="12"/><circle cx="170" cy="86" r="12"/><circle cx="206" cy="86" r="12"/><circle cx="242" cy="86" r="12"/><circle cx="278" cy="86" r="12"/><circle cx="314" cy="86" r="12"/><circle cx="350" cy="86" r="12"/></g>' +
+      '<rect x="58" y="112" width="100" height="50" rx="10" fill="#fff7ec"/>' +
+      '<circle cx="84" cy="137" r="11" fill="#ef4444"/><circle cx="108" cy="137" r="11" fill="#f59e0b"/><circle cx="132" cy="137" r="11" fill="#22c55e"/>' +
+      '<rect x="30" y="228" width="340" height="18" rx="6" fill="#c98f5e"/>' +
+      '<rect x="52" y="246" width="14" height="52" rx="4" fill="#b07d4b"/>' +
+      '<rect x="334" y="246" width="14" height="52" rx="4" fill="#b07d4b"/>' +
+      '<rect x="48" y="190" width="92" height="38" rx="7" fill="#dfa96c"/>' +
+      '<rect x="156" y="190" width="92" height="38" rx="7" fill="#c98f5e"/>' +
+      '<path d="M262 212 a 44 44 0 0 1 88 0 Z" fill="#22c55e"/>',
+    diffs: [
+      {x: 94, y: 178, r: 28,
+       a: '<g><circle cx="68" cy="180" r="15" fill="#ef4444"/><circle cx="94" cy="180" r="15" fill="#ef4444"/><circle cx="120" cy="180" r="15" fill="#ef4444"/></g>',
+       b: '<g><circle cx="68" cy="180" r="15" fill="#ef4444"/><circle cx="94" cy="180" r="15" fill="#84cc16"/><circle cx="120" cy="180" r="15" fill="#ef4444"/></g>'},
+      {x: 324, y: 204, r: 40,
+       a: '<g fill="#ef4444"><path d="M272 212 a 34 34 0 0 1 68 0 Z"/></g><g fill="#1e293b" stroke="none"><circle cx="292" cy="198" r="2.6"/><circle cx="318" cy="194" r="2.6"/><circle cx="306" cy="204" r="2.6"/></g>',
+       b: '<g fill="#facc15"><path d="M272 212 a 34 34 0 0 1 68 0 Z"/></g><g fill="#1e293b" stroke="none"><circle cx="292" cy="198" r="2.6"/><circle cx="318" cy="194" r="2.6"/><circle cx="306" cy="204" r="2.6"/></g>'},
+      {x: 202, y: 180, r: 28,
+       a: '<g><circle cx="176" cy="182" r="15" fill="#f59e0b"/><circle cx="202" cy="182" r="15" fill="#f59e0b"/><circle cx="228" cy="182" r="15" fill="#f59e0b"/></g>',
+       b: '<g><circle cx="176" cy="182" r="15" fill="#f59e0b"/><circle cx="202" cy="182" r="15" fill="#f59e0b"/></g>'},
+      {x: 300, y: 26, r: 28,
+       a: '<g><ellipse cx="300" cy="30" rx="15" ry="11" fill="#60a5fa"/><circle cx="313" cy="22" r="8" fill="#60a5fa"/><path d="M321 22 l 9 3 l -9 3 Z" fill="#f59e0b"/><circle cx="314" cy="20" r="2" fill="#1e293b" stroke="none"/><path d="M286 28 l -12 6 l 12 4 Z" fill="#3b82f6"/></g>',
+       b: ''}
+    ]
+  },
+
+  /* 10. 빵집 */
+  {
+    id: 'bakery', title: '빵집', emoji: '🥐',
+    base:
+      '<rect width="400" height="340" fill="#fff6e9"/>' +
+      '<rect y="280" width="400" height="60" fill="#f0e2cb"/>' +
+      '<rect x="24" y="64" width="152" height="10" rx="5" fill="#c98f5e"/>' +
+      '<rect x="24" y="136" width="152" height="10" rx="5" fill="#c98f5e"/>' +
+      '<ellipse cx="64" cy="50" rx="28" ry="15" fill="#e0a35c"/>' +
+      '<ellipse cx="122" cy="48" rx="24" ry="14" fill="#cf8f45"/>' +
+      '<g stroke="#b9782f" stroke-width="3" stroke-linecap="round"><path d="M56 42 l 8 8"/><path d="M68 40 l 8 10"/><path d="M116 42 l 8 8"/><path d="M128 40 l 6 8"/></g>' +
+      '<path d="M36 136 q 0 -24 26 -24 q 26 0 26 24 Z" fill="#e8b06a"/>' +
+      '<rect x="96" y="112" width="62" height="24" rx="11" fill="#d8974a"/>' +
+      '<g stroke="#b9782f" stroke-width="3" stroke-linecap="round"><path d="M106 116 l 6 8"/><path d="M120 115 l 6 9"/><path d="M134 116 l 6 8"/></g>' +
+      '<rect x="16" y="210" width="368" height="14" rx="6" fill="#c98f5e"/>' +
+      '<rect x="16" y="224" width="368" height="56" fill="#e7c9a3"/>' +
+      '<g stroke="#d9b287" stroke-width="3"><path d="M66 228 v48"/><path d="M126 228 v48"/><path d="M186 228 v48"/><path d="M246 228 v48"/><path d="M306 228 v48"/><path d="M366 228 v48"/></g>' +
+      '<ellipse cx="276" cy="210" rx="44" ry="9" fill="#cbd5e1"/>' +
+      '<rect x="271" y="182" width="10" height="26" fill="#cbd5e1"/>' +
+      '<ellipse cx="276" cy="182" rx="46" ry="10" fill="#e2e8f0"/>' +
+      '<ellipse cx="130" cy="206" rx="46" ry="11" fill="#e2e8f0"/>' +
+      '<path d="M38 210 l 6 -26 h 62 l 6 26 Z" fill="#e0b478"/>' +
+      '<g stroke="#d8974a" stroke-width="12" stroke-linecap="round"><path d="M58 182 l -10 -24"/><path d="M82 180 l -4 -26"/></g>' +
+      '<path d="M336 210 h 40 l -6 -20 h -28 Z" fill="#d97757"/>' +
+      '<g fill="#3fae6a"><circle cx="346" cy="180" r="10"/><circle cx="360" cy="176" r="9"/><circle cx="354" cy="190" r="9"/></g>',
+    diffs: [
+      {x: 276, y: 150, r: 16,
+       a: '<g><path d="M276 146 q 2 -12 8 -16" fill="none" stroke="#22c55e" stroke-width="3"/><circle cx="276" cy="152" r="9" fill="#ef4444"/></g>',
+       b: ''},
+      {x: 276, y: 172, r: 38,
+       a: '<g><rect x="234" y="150" width="84" height="32" rx="8" fill="#fbcfe8"/><rect x="228" y="174" width="96" height="8" rx="4" fill="#f9a8d4"/><path d="M234 160 q 10 12 21 0 q 11 12 21 0 q 10 12 21 0 q 10 12 21 0" fill="none" stroke="#ffffff" stroke-width="7"/></g>',
+       b: '<g><rect x="234" y="150" width="84" height="32" rx="8" fill="#bfdbfe"/><rect x="228" y="174" width="96" height="8" rx="4" fill="#93c5fd"/><path d="M234 160 q 10 12 21 0 q 11 12 21 0 q 10 12 21 0 q 10 12 21 0" fill="none" stroke="#ffffff" stroke-width="7"/></g>'},
+      {x: 130, y: 200, r: 32,
+       a: '<g fill="#d9a066"><circle cx="108" cy="200" r="12"/><circle cx="130" cy="200" r="12"/><circle cx="152" cy="200" r="12"/></g><g fill="#7c3f1d" stroke="none"><circle cx="104" cy="196" r="2"/><circle cx="132" cy="203" r="2"/><circle cx="154" cy="196" r="2"/></g>',
+       b: '<g fill="#d9a066"><circle cx="108" cy="200" r="12"/><circle cx="152" cy="200" r="12"/></g><g fill="#7c3f1d" stroke="none"><circle cx="104" cy="196" r="2"/><circle cx="154" cy="196" r="2"/></g>'},
+      {x: 330, y: 52, r: 32,
+       a: '<g><path d="M330 0 v22" stroke="#94a3b8" stroke-width="3"/><path d="M312 22 h36 l 9 26 h -54 Z" fill="#f59e0b"/><circle cx="330" cy="56" r="7" fill="#fde68a"/></g>',
+       b: ''}
+    ]
+  },
+
+  /* 11. 캠핑 */
+  {
+    id: 'camp', title: '밤 캠핑', emoji: '⛺',
+    base:
+      '<rect width="400" height="340" fill="#16244e"/>' +
+      '<path d="M0 246 q 100 -46 200 -16 q 100 30 200 -10 V340 H0 Z" fill="#2e7d5b"/>' +
+      '<path d="M0 300 q 120 -24 240 2 q 90 18 160 -8 V340 H0 Z" fill="#276349"/>' +
+      '<path d="M112 264 L200 138 L288 264 Z" fill="#f97362"/>' +
+      '<path d="M176 264 L200 186 L224 264 Z" fill="#7c2d22"/>' +
+      '<path d="M200 138 v-16" stroke="#e2e8f0" stroke-width="3"/>' +
+      '<path d="M200 152 L288 272" stroke="#d9573f" stroke-width="0"/>' +
+      '<path d="M330 270 l 28 -62 l 28 62 Z" fill="#1f6b4f"/>' +
+      '<path d="M330 270 h 56" stroke="#276349" stroke-width="4"/>' +
+      '<rect x="352" y="264" width="12" height="24" fill="#6b4a2f"/>' +
+      '<g stroke="#8a5a37" stroke-width="11" stroke-linecap="round"><path d="M40 300 l 62 6"/><path d="M46 308 l 48 -14"/></g>' +
+      '<path d="M104 300 l 30 -22" stroke="#8a5a37" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="136" cy="276" r="7" fill="#ffffff"/>' +
+      '<g stroke="#1f6b4f" stroke-width="4" stroke-linecap="round"><path d="M300 246 q 6 -12 12 -14"/><path d="M312 248 q 4 -14 -2 -20"/><path d="M286 252 q -4 -12 2 -16"/></g>',
+    diffs: [
+      {x: 76, y: 86, r: 36,
+       a: '<circle cx="76" cy="86" r="30" fill="#fde68a"/>',
+       b: '<g><circle cx="76" cy="86" r="30" fill="#fde68a"/><circle cx="92" cy="78" r="26" fill="#16244e" stroke="none"/></g>'},
+      {x: 302, y: 44, r: 40,
+       a: '<g fill="#ffffff" stroke="none"><circle cx="268" cy="34" r="2.4"/><circle cx="302" cy="22" r="2"/><circle cx="336" cy="52" r="2.2"/></g>',
+       b: '<g fill="#ffffff" stroke="none"><circle cx="268" cy="34" r="2.4"/></g>'},
+      {x: 74, y: 268, r: 32,
+       a: '<g><path d="M74 250 q -20 20 -10 34 q 10 12 20 0 q 10 -14 -10 -34 Z" fill="#fb923c"/><path d="M74 266 q -9 12 -4 20 q 4 7 10 0 q 5 -8 -6 -20 Z" fill="#fde047"/></g>',
+       b: '<g><path d="M74 250 q -20 20 -10 34 q 10 12 20 0 q 10 -14 -10 -34 Z" fill="#60a5fa"/><path d="M74 266 q -9 12 -4 20 q 4 7 10 0 q 5 -8 -6 -20 Z" fill="#bfdbfe"/></g>'},
+      {x: 202, y: 114, r: 24,
+       a: '<path d="M202 106 h22 l -6 8 l 6 8 h -22 Z" fill="#fde047"/>',
+       b: ''}
+    ]
+  },
+
+  /* 12. 눈사람 */
+  {
+    id: 'snow', title: '눈사람 마을', emoji: '⛄',
+    base:
+      '<rect width="400" height="340" fill="#dff1ff"/>' +
+      '<circle cx="352" cy="54" r="24" fill="#fde68a"/>' +
+      '<path d="M0 248 q 80 -30 160 -4 q 100 30 240 -10 V340 H0 Z" fill="#ffffff"/>' +
+      '<path d="M0 300 q 120 -22 240 2 q 90 16 160 -10 V340 H0 Z" fill="#e9f5ff"/>' +
+      '<path d="M326 286 l 30 -74 l 30 74 Z" fill="#2f8f6a"/>' +
+      '<rect x="350" y="282" width="12" height="26" fill="#6b4a2f"/>' +
+      '<path d="M344 236 l 12 -22 l 12 22 q -12 6 -24 0 Z" fill="#ffffff"/>' +
+      '<circle cx="178" cy="250" r="46" fill="#ffffff"/>' +
+      '<circle cx="178" cy="186" r="35" fill="#ffffff"/>' +
+      '<circle cx="178" cy="132" r="28" fill="#ffffff"/>' +
+      '<rect x="152" y="104" width="52" height="9" rx="3" fill="#334155"/>' +
+      '<rect x="161" y="74" width="34" height="32" rx="4" fill="#334155"/>' +
+      '<circle cx="168" cy="126" r="3.6" fill="#1e293b" stroke="none"/>' +
+      '<circle cx="188" cy="126" r="3.6" fill="#1e293b" stroke="none"/>' +
+      '<g fill="#94a3b8" stroke="none"><circle cx="170" cy="142" r="2.4"/><circle cx="178" cy="145" r="2.4"/><circle cx="186" cy="142" r="2.4"/></g>' +
+      '<path d="M143 186 l -30 -18 M213 186 l 30 -18" stroke="#8a5a37" stroke-width="5"/>' +
+      '<path d="M113 168 l -8 -12 M113 168 l -14 2 M243 168 l 8 -12 M243 168 l 14 2" stroke="#8a5a37" stroke-width="4"/>',
+    diffs: [
+      {x: 206, y: 134, r: 16,
+       a: '<path d="M202 130 l 22 4 l -22 8 Z" fill="#fb923c"/>',
+       b: ''},
+      {x: 178, y: 164, r: 30,
+       a: '<g><path d="M156 158 q 22 12 44 0 v9 q -22 12 -44 0 Z" fill="#ef4444"/><path d="M196 164 l 16 26 l -9 5 l -14 -24 Z" fill="#ef4444"/></g>',
+       b: '<g><path d="M156 158 q 22 12 44 0 v9 q -22 12 -44 0 Z" fill="#22c55e"/><path d="M196 164 l 16 26 l -9 5 l -14 -24 Z" fill="#22c55e"/></g>'},
+      {x: 178, y: 250, r: 34,
+       a: '<g fill="#334155" stroke="none"><circle cx="178" cy="226" r="5"/><circle cx="178" cy="244" r="5"/><circle cx="178" cy="262" r="5"/></g>',
+       b: '<g fill="#334155" stroke="none"><circle cx="178" cy="226" r="5"/><circle cx="178" cy="256" r="5"/></g>'},
+      {x: 86, y: 62, r: 26,
+       a: '<g stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"><path d="M86 46 v32 M70 62 h32 M74 50 l24 24 M98 50 l-24 24"/></g>',
+       b: ''}
+    ]
+  },
+
+  /* 13. 놀이공원 */
+  {
+    id: 'park', title: '놀이공원', emoji: '🎡',
+    base:
+      '<rect width="400" height="340" fill="#d9f1ff"/>' +
+      '<path d="M0 272 q 100 -34 200 -8 q 100 26 200 -12 V340 H0 Z" fill="#9fe37a"/>' +
+      '<path d="M0 312 q 120 -18 240 4 q 90 14 160 -12 V340 H0 Z" fill="#86d96a"/>' +
+      '<path d="M62 300 L106 150 M150 300 L106 150" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>' +
+      '<circle cx="106" cy="150" r="64" fill="none" stroke="#60a5fa" stroke-width="6"/>' +
+      '<g stroke="#93c5fd" stroke-width="4"><path d="M106 86 V214"/><path d="M42 150 H170"/><path d="M61 105 L151 195"/><path d="M151 105 L61 195"/></g>' +
+      '<g fill="#f97362"><rect x="97" y="173" width="18" height="14" rx="4"/><rect x="152" y="111" width="18" height="14" rx="4"/><rect x="42" y="111" width="18" height="14" rx="4"/><rect x="42" y="173" width="18" height="14" rx="4"/><rect x="97" y="208" width="18" height="14" rx="4"/></g>' +
+      '<circle cx="106" cy="150" r="8" fill="#64748b"/>' +
+      '<path d="M306 188 q -4 -34 4 -62" fill="none" stroke="#94a3b8" stroke-width="2"/>' +
+      '<path d="M306 188 q -26 -32 -30 -56" fill="none" stroke="#94a3b8" stroke-width="2"/>' +
+      '<path d="M306 188 q 26 -32 30 -56" fill="none" stroke="#94a3b8" stroke-width="2"/>' +
+      '<rect x="272" y="196" width="104" height="76" rx="8" fill="#fef3c7"/>' +
+      '<path d="M264 196 h120 l -10 -22 h -100 Z" fill="#60a5fa"/>' +
+      '<rect x="292" y="216" width="64" height="34" rx="6" fill="#bae6fd"/>' +
+      '<rect x="300" y="182" width="48" height="14" rx="4" fill="#f472b6"/>' +
+      '<circle cx="218" cy="252" r="10" fill="#fde68a"/>' +
+      '<path d="M207 264 q 11 -4 22 0 l 4 30 h -30 Z" fill="#60a5fa"/>' +
+      '<path d="M209 270 l -9 12" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M228 270 l 12 -12" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M213 294 v10 M224 294 v10" stroke="#1e293b" stroke-width="4"/>' +
+      '<path d="M208 304 h8 M219 304 h8" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>',
+    diffs: [
+      {x: 106, y: 86, r: 24,
+       a: '<rect x="97" y="72" width="18" height="14" rx="4" fill="#f97362"/>',
+       b: '<rect x="97" y="72" width="18" height="14" rx="4" fill="#fde047"/>'},
+      {x: 306, y: 118, r: 32,
+       a: '<g><circle cx="306" cy="112" r="20" fill="#f472b6"/><circle cx="278" cy="130" r="14" fill="#facc15"/><circle cx="334" cy="130" r="14" fill="#34d399"/></g>',
+       b: '<g><circle cx="306" cy="112" r="20" fill="#38bdf8"/><circle cx="278" cy="130" r="14" fill="#facc15"/><circle cx="334" cy="130" r="14" fill="#34d399"/></g>'},
+      {x: 196, y: 54, r: 38,
+       a: '<g fill="#ffffff"><ellipse cx="196" cy="56" rx="34" ry="18"/><ellipse cx="172" cy="64" rx="19" ry="12"/><ellipse cx="222" cy="62" rx="17" ry="11"/></g>',
+       b: ''},
+      {x: 252, y: 240, r: 24,
+       a: '<g><path d="M240 258 l 8 -14" stroke="#94a3b8" stroke-width="3"/><circle cx="254" cy="240" r="14" fill="#f9a8d4"/><circle cx="244" cy="232" r="7" fill="#fbcfe8" stroke="none"/><circle cx="264" cy="234" r="6" fill="#fbcfe8" stroke="none"/></g>',
+       b: ''}
+    ]
+  },
+
+  /* 14. 동물원 */
+  {
+    id: 'zoo', title: '동물원', emoji: '🦁',
+    base:
+      '<rect width="400" height="340" fill="#e7f7ff"/>' +
+      '<path d="M0 264 q 100 -26 200 -6 q 100 20 200 -8 V340 H0 Z" fill="#a8dc7e"/>' +
+      '<g fill="#f2a65a"><circle cx="170" cy="196" r="20"/><circle cx="164" cy="175" r="20"/><circle cx="149" cy="160" r="20"/><circle cx="128" cy="154" r="20"/><circle cx="107" cy="160" r="20"/><circle cx="92" cy="175" r="20"/><circle cx="86" cy="196" r="20"/><circle cx="92" cy="217" r="20"/><circle cx="107" cy="232" r="20"/><circle cx="128" cy="238" r="20"/><circle cx="149" cy="232" r="20"/><circle cx="164" cy="217" r="20"/></g>' +
+      '<circle cx="128" cy="196" r="38" fill="#fbd38d"/>' +
+      '<path d="M96 152 q -6 -14 8 -14 q 12 0 10 14 Z" fill="#f2a65a"/>' +
+      '<path d="M160 152 q 6 -14 -8 -14 q -12 0 -10 14 Z" fill="#f2a65a"/>' +
+      '<circle cx="113" cy="190" r="4.6" fill="#1e293b" stroke="none"/>' +
+      '<circle cx="143" cy="190" r="4.6" fill="#1e293b" stroke="none"/>' +
+      '<ellipse cx="128" cy="206" rx="16" ry="12" fill="#fde9c8"/>' +
+      '<path d="M128 200 q 7 0 7 5 q 0 4 -7 4 q -7 0 -7 -4 q 0 -5 7 -5 Z" fill="#c2410c" stroke="none"/>' +
+      '<path d="M128 209 q 0 6 -8 6 M128 209 q 0 6 8 6" fill="none" stroke-width="2.4"/>' +
+      '<g stroke="#8a5a37" stroke-width="2"><path d="M104 202 l -14 -4"/><path d="M104 208 l -14 2"/><path d="M152 202 l 14 -4"/><path d="M152 208 l 14 2"/></g>' +
+      '<path d="M330 200 L334 140 L354 138 L352 200 Z" fill="#f6c95c"/>' +
+      '<ellipse cx="352" cy="126" rx="26" ry="16" fill="#f6c95c"/>' +
+      '<g stroke="#8a5a37" stroke-width="3"><path d="M340 112 v-8"/><path d="M362 110 v-8"/></g>' +
+      '<circle cx="340" cy="104" r="4" fill="#8a5a37" stroke="none"/><circle cx="362" cy="102" r="4" fill="#8a5a37" stroke="none"/>' +
+      '<circle cx="360" cy="122" r="3.4" fill="#1e293b" stroke="none"/>' +
+      '<ellipse cx="370" cy="134" rx="8" ry="7" fill="#f9d98c"/>' +
+      '<rect x="296" y="196" width="86" height="52" rx="22" fill="#f6c95c"/>' +
+      '<g stroke="#f6c95c" stroke-width="8" stroke-linecap="round"><path d="M308 244 v20"/><path d="M330 244 v20"/><path d="M356 244 v20"/></g>' +
+      '<g stroke="#c98f5e" stroke-width="7" stroke-linecap="round"><path d="M30 288 v-52"/><path d="M90 288 v-52"/><path d="M150 288 v-52"/><path d="M210 288 v-52"/><path d="M270 288 v-52"/><path d="M330 288 v-52"/><path d="M390 288 v-52"/></g>' +
+      '<g stroke="#d9a76b" stroke-width="6"><path d="M20 248 h372"/><path d="M20 274 h372"/></g>',
+    diffs: [
+      {x: 344, y: 172, r: 34,
+       a: '<g fill="#c98f5e" stroke="none"><circle cx="338" cy="158" r="7"/><circle cx="348" cy="174" r="6"/><circle cx="338" cy="190" r="7"/><circle cx="346" cy="204" r="5.5"/></g>',
+       b: '<g fill="#c98f5e" stroke="none"><circle cx="338" cy="158" r="7"/><circle cx="348" cy="174" r="6"/><circle cx="338" cy="190" r="7"/></g>'},
+      {x: 226, y: 240, r: 28,
+       a: '<g><ellipse cx="222" cy="252" rx="15" ry="13" fill="#ffffff"/><circle cx="230" cy="234" r="10" fill="#ffffff"/><ellipse cx="232" cy="216" rx="4.5" ry="12" fill="#ffffff"/><ellipse cx="242" cy="217" rx="4.5" ry="11" fill="#ffffff"/><ellipse cx="232" cy="216" rx="2" ry="8" fill="#fbcfe8" stroke="none"/><ellipse cx="242" cy="217" rx="2" ry="7" fill="#fbcfe8" stroke="none"/><circle cx="234" cy="232" r="2.6" fill="#1e293b" stroke="none"/><circle cx="208" cy="252" r="6" fill="#ffffff"/><path d="M218 252 h8" stroke="#f9a8d4" stroke-width="2"/></g>',
+       b: ''},
+      {x: 62, y: 54, r: 36,
+       a: '<g><circle cx="62" cy="54" r="24" fill="#fde68a"/><g stroke="#f6d365" stroke-width="4" stroke-linecap="round"><path d="M62 22 v-8"/><path d="M62 86 v8"/><path d="M30 54 h-8"/><path d="M94 54 h8"/><path d="M39 31 l-6 -6"/><path d="M85 31 l6 -6"/><path d="M39 77 l-6 6"/><path d="M85 77 l6 6"/></g></g>',
+       b: '<circle cx="62" cy="54" r="24" fill="#fde68a"/>'},
+      {x: 68, y: 170, r: 26,
+       a: '<g><path d="M68 194 q 0 24 4 52" fill="none" stroke="#94a3b8" stroke-width="2"/><ellipse cx="68" cy="168" rx="20" ry="23" fill="#ef4444"/><path d="M62 190 l 12 0" stroke="#b91c1c" stroke-width="4"/></g>',
+       b: '<g><path d="M68 194 q 0 24 4 52" fill="none" stroke="#94a3b8" stroke-width="2"/><ellipse cx="68" cy="168" rx="20" ry="23" fill="#3b82f6"/><path d="M62 190 l 12 0" stroke="#1d4ed8" stroke-width="4"/></g>'}
+    ]
+  },
+
+  /* 15. 농장 */
+  {
+    id: 'farm', title: '농장', emoji: '🐄',
+    base:
+      '<rect width="400" height="340" fill="#eaf7ff"/>' +
+      '<g fill="#ffffff"><ellipse cx="110" cy="60" rx="34" ry="18"/><ellipse cx="86" cy="68" rx="19" ry="12"/><ellipse cx="136" cy="66" rx="17" ry="11"/></g>' +
+      '<path d="M0 256 q 100 -26 200 -6 q 100 20 200 -8 V340 H0 Z" fill="#a8dc7e"/>' +
+      '<rect x="40" y="150" width="150" height="112" fill="#e2564a"/>' +
+      '<path d="M30 152 L115 94 L200 152 Z" fill="#b23a30"/>' +
+      '<path d="M88 262 v-48 a 22 22 0 0 1 44 0 v48 Z" fill="#f6e3c2"/>' +
+      '<path d="M110 214 v48 M88 240 h44" stroke="#c9a97a" stroke-width="3"/>' +
+      '<path d="M56 176 h14 v14 h-14 Z M160 176 h14 v14 h-14 Z" fill="#bfe9ff"/>' +
+      '<g><ellipse cx="150" cy="112" rx="11" ry="8" fill="#f59e0b"/><circle cx="161" cy="103" r="6.5" fill="#f59e0b"/><path d="M156 97 q 3 -6 6 0 q 3 -6 5 2" fill="#ef4444" stroke="none"/><path d="M167 103 l 8 3 l -8 3 Z" fill="#ef4444"/><path d="M140 108 q -11 -6 -15 2 q 11 6 15 2 Z" fill="#b45309"/><circle cx="162" cy="102" r="1.8" fill="#1e293b" stroke="none"/></g>' +
+      '<rect x="240" y="186" width="96" height="60" rx="26" fill="#ffffff"/>' +
+      '<ellipse cx="340" cy="190" rx="26" ry="22" fill="#ffffff"/>' +
+      '<path d="M318 178 l -8 -12 M360 176 l 8 -10" stroke="#cbd5e1" stroke-width="5"/>' +
+      '<circle cx="348" cy="184" r="3.6" fill="#1e293b" stroke="none"/>' +
+      '<ellipse cx="360" cy="200" rx="13" ry="10" fill="#fbcfe8"/>' +
+      '<g stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"><path d="M256 244 v18"/><path d="M284 244 v18"/><path d="M312 244 v18"/></g>' +
+      '<path d="M236 212 q -14 10 -6 24" fill="none" stroke="#ffffff" stroke-width="5"/>' +
+      '<g stroke="#7cc95a" stroke-width="3" stroke-linecap="round"><path d="M214 300 q 4 -10 10 -12"/><path d="M226 302 q 2 -12 -2 -18"/><path d="M198 306 q -4 -12 2 -16"/></g>' +
+      '<g stroke="#7cc95a" stroke-width="3" stroke-linecap="round"><path d="M372 300 q 4 -10 10 -12"/><path d="M384 302 q 2 -12 -2 -18"/></g>',
+    diffs: [
+      {x: 288, y: 206, r: 34,
+       a: '<g fill="#334155" stroke="none"><circle cx="264" cy="200" r="11"/><circle cx="286" cy="218" r="9"/><circle cx="310" cy="200" r="8"/></g>',
+       b: '<g fill="#334155" stroke="none"><circle cx="264" cy="200" r="11"/><circle cx="286" cy="218" r="9"/></g>'},
+      {x: 206, y: 250, r: 28,
+       a: '<g><ellipse cx="202" cy="260" rx="17" ry="14" fill="#ffffff"/><circle cx="216" cy="242" r="11" fill="#ffffff"/><path d="M210 232 q 3 -7 7 -2 q 3 -6 6 0" fill="none" stroke="#ef4444" stroke-width="3.4"/><path d="M227 242 l 10 3 l -10 4 Z" fill="#f59e0b"/><circle cx="219" cy="240" r="2.4" fill="#1e293b" stroke="none"/><path d="M194 272 v10 M206 272 v10" stroke="#f59e0b" stroke-width="3.4"/></g>',
+       b: ''},
+      {x: 110, y: 240, r: 40,
+       a: '<path d="M88 262 v-48 a 22 22 0 0 1 44 0 v48 Z" fill="#f6e3c2"/>',
+       b: '<path d="M88 262 v-48 a 22 22 0 0 1 44 0 v48 Z" fill="#9ec8ea"/>'},
+      {x: 306, y: 58, r: 38,
+       a: '<g fill="#ffffff"><ellipse cx="306" cy="60" rx="34" ry="18"/><ellipse cx="282" cy="68" rx="19" ry="12"/><ellipse cx="332" cy="66" rx="17" ry="11"/></g>',
+       b: ''}
+    ]
+  },
+
+  /* 16. 잠수함 */
+  {
+    id: 'sub', title: '잠수함 탐험', emoji: '🚢',
+    base:
+      '<rect width="400" height="340" fill="#8fdcf0"/>' +
+      '<path d="M0 120 q 50 -12 100 0 t 100 0 t 100 0 t 100 0 V340 H0 Z" fill="#3fadcf"/>' +
+      '<path d="M0 292 q 60 -20 120 0 t 120 0 t 120 0 L400 340 H0 Z" fill="#f2d9a3"/>' +
+      '<g fill="none" stroke="#f472b6" stroke-width="10" stroke-linecap="round"><path d="M48 306 v-20"/><path d="M48 296 q -14 -4 -18 -20 q 12 2 16 12"/><path d="M48 290 q 14 -4 18 -20 q -12 2 -16 12"/><path d="M48 300 q -10 0 -14 -8"/></g>' +
+      '<ellipse cx="200" cy="180" rx="98" ry="44" fill="#facc15"/>' +
+      '<rect x="176" y="120" width="46" height="26" rx="8" fill="#eab308"/>' +
+      '<path d="M198 120 v-18 h 16" fill="none" stroke="#a16207" stroke-width="5"/>' +
+      '<path d="M104 156 l -20 -18 v 84 l 20 -18 Z" fill="#eab308"/>' +
+      '<path d="M298 180 q 16 -10 16 0 q 0 10 -16 0 Z" fill="#eab308"/>' +
+      '<g fill="#ffffff" stroke="#7dd3fc" opacity=".85"><circle cx="234" cy="112" r="6"/><circle cx="248" cy="94" r="4"/><circle cx="220" cy="96" r="3.4"/></g>' +
+      '<g><path d="M318 84 l 14 -6 v 12 z" fill="#ffb86b"/><ellipse cx="306" cy="84" rx="14" ry="8" fill="#ffd9a8"/><circle cx="298" cy="82" r="2.6" fill="#1e293b" stroke="none"/></g>' +
+      '<path d="M286 250 q -8 30 4 42 h 44 q 12 -12 4 -42 Z" fill="#a1662f"/>' +
+      '<path d="M282 254 h 66" stroke="#7c4a1e" stroke-width="5"/>',
+    diffs: [
+      {x: 200, y: 180, r: 46,
+       a: '<g><circle cx="168" cy="176" r="12" fill="#bfe9ff"/><circle cx="200" cy="176" r="12" fill="#bfe9ff"/><circle cx="232" cy="176" r="12" fill="#bfe9ff"/></g>',
+       b: '<g><circle cx="168" cy="176" r="12" fill="#bfe9ff"/><circle cx="232" cy="176" r="12" fill="#bfe9ff"/></g>'},
+      {x: 222, y: 92, r: 26,
+       a: '<path d="M214 90 h22 l -7 7 l 7 7 h -22 Z" fill="#ef4444"/>',
+       b: ''},
+      {x: 316, y: 262, r: 34,
+       a: '<g><path d="M280 250 q 34 -34 72 0 Z" fill="#8a5527"/><g fill="#fbbf24" stroke="none"><circle cx="300" cy="248" r="6"/><circle cx="318" cy="244" r="5"/><circle cx="334" cy="248" r="6"/></g></g>',
+       b: '<path d="M282 256 q 34 -18 70 0 Z" fill="#8a5527"/>'},
+      {x: 86, y: 264, r: 30,
+       a: '<g><path d="M108 264 l 18 -12 v 24 z" fill="#ff9f43"/><ellipse cx="84" cy="264" rx="26" ry="15" fill="#ffb86b"/><circle cx="74" cy="260" r="3.4" fill="#1e293b" stroke="none"/></g>',
+       b: '<g><path d="M108 264 l 18 -12 v 24 z" fill="#34d399"/><ellipse cx="84" cy="264" rx="26" ry="15" fill="#6ee7b7"/><circle cx="74" cy="260" r="3.4" fill="#1e293b" stroke="none"/></g>'}
+    ]
+  },
+
+  /* 17. 로봇 공방 */
+  {
+    id: 'robot', title: '로봇 공방', emoji: '🤖',
+    base:
+      '<rect width="400" height="340" fill="#eef2f7"/>' +
+      '<g stroke="#e2e8f0" stroke-width="2"><path d="M0 60 H400 M0 140 H400 M0 220 H400 M100 0 V300 M200 0 V300 M300 0 V300"/></g>' +
+      '<rect y="300" width="400" height="40" fill="#cbd5e1"/>' +
+      '<rect x="262" y="236" width="126" height="12" rx="5" fill="#b07d4b"/>' +
+      '<rect x="272" y="248" width="10" height="52" fill="#a06f3f"/>' +
+      '<rect x="368" y="248" width="10" height="52" fill="#a06f3f"/>' +
+      '<rect x="274" y="202" width="26" height="34" rx="6" fill="#bfdbfe"/>' +
+      '<path d="M274 212 h26" stroke="#93c5fd" stroke-width="3"/>' +
+      '<g fill="#94a3b8" stroke="none"><circle cx="282" cy="226" r="3"/><circle cx="292" cy="230" r="3"/><circle cx="288" cy="220" r="2.4"/></g>' +
+      '<path d="M360 236 l 2 -20" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M362 214 l 0 -8" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M190 106 v-18" stroke="#94a3b8" stroke-width="4"/>' +
+      '<rect x="148" y="172" width="84" height="78" rx="12" fill="#c7d2fe"/>' +
+      '<rect x="156" y="106" width="68" height="62" rx="12" fill="#a5b4fc"/>' +
+      '<g fill="#1e293b" stroke="none"><circle cx="174" cy="130" r="7"/><circle cx="206" cy="130" r="7"/></g>' +
+      '<path d="M176 146 q 14 9 28 0" fill="none" stroke-width="3.4"/>' +
+      '<g stroke="#818cf8" stroke-width="11" stroke-linecap="round"><path d="M148 192 l -24 30"/><path d="M232 192 l 24 30"/><path d="M170 250 v44"/><path d="M210 250 v44"/></g>' +
+      '<g fill="#64748b" stroke="none"><rect x="156" y="290" width="26" height="10" rx="5"/><rect x="198" y="290" width="26" height="10" rx="5"/></g>' +
+      '<rect x="164" y="192" width="52" height="38" rx="8" fill="#e0e7ff"/>',
+    diffs: [
+      {x: 190, y: 78, r: 22,
+       a: '<circle cx="190" cy="78" r="9" fill="#ef4444"/>',
+       b: '<circle cx="190" cy="78" r="9" fill="#38bdf8"/>'},
+      {x: 190, y: 210, r: 26,
+       a: '<circle cx="190" cy="210" r="11" fill="#22c55e"/>',
+       b: '<circle cx="190" cy="210" r="11" fill="#f97316"/>'},
+      {x: 78, y: 128, r: 34,
+       a: '<g transform="translate(78 128)" fill="#fcd34d" stroke="#d9a300" stroke-width="2"><circle r="21"/><rect x="-6" y="-30" width="12" height="12"/><rect x="-6" y="-30" width="12" height="12" transform="rotate(45)"/><rect x="-6" y="-30" width="12" height="12" transform="rotate(90)"/><rect x="-6" y="-30" width="12" height="12" transform="rotate(135)"/><rect x="-6" y="-30" width="12" height="12" transform="rotate(180)"/><rect x="-6" y="-30" width="12" height="12" transform="rotate(225)"/><rect x="-6" y="-30" width="12" height="12" transform="rotate(270)"/><rect x="-6" y="-30" width="12" height="12" transform="rotate(315)"/><circle r="7" fill="#eef2f7" stroke="#d9a300"/></g>',
+       b: ''},
+      {x: 336, y: 216, r: 26,
+       a: '<g transform="rotate(-30 336 216)"><rect x="320" y="211" width="28" height="11" rx="5" fill="#94a3b8"/><circle cx="350" cy="216" r="10" fill="#94a3b8"/><circle cx="350" cy="216" r="4.5" fill="#eef2f7" stroke="none"/><circle cx="318" cy="216" r="7" fill="#94a3b8"/></g>',
+       b: ''}
+    ]
+  },
+
+  /* 18. 보물섬 */
+  {
+    id: 'treasure', title: '보물섬', emoji: '🏴‍☠️',
+    base:
+      '<rect width="400" height="340" fill="#cdefff"/>' +
+      '<circle cx="62" cy="52" r="22" fill="#fde68a"/>' +
+      '<g stroke="#f6d365" stroke-width="3" stroke-linecap="round"><path d="M62 24 v-8"/><path d="M62 80 v8"/><path d="M34 52 h-8"/><path d="M90 52 h8"/></g>' +
+      '<g fill="#ffffff"><ellipse cx="150" cy="48" rx="28" ry="15"/><ellipse cx="130" cy="55" rx="16" ry="10"/><ellipse cx="172" cy="53" rx="14" ry="9"/></g>' +
+      '<rect y="150" width="400" height="190" fill="#3fb4d8"/>' +
+      '<g stroke="#8fd9ee" stroke-width="4" stroke-linecap="round"><path d="M20 186 q 16 -10 32 0"/><path d="M330 206 q 16 -10 32 0"/><path d="M120 236 q 16 -10 32 0"/></g>' +
+      '<path d="M10 302 q 60 -74 190 -70 q 130 4 190 70 Z" fill="#f6e0b0"/>' +
+      '<g fill="none" stroke="#e2c98f" stroke-width="3" stroke-linecap="round"><path d="M60 288 q 6 -10 14 -10"/><path d="M96 296 q -2 -12 6 -16"/><path d="M352 292 q 6 -10 14 -10"/></g>' +
+      '<g stroke="none"><circle cx="74" cy="296" r="4" fill="#f9a8d4"/><circle cx="300" cy="300" r="4" fill="#fcd34d"/></g>' +
+      '<path d="M150 236 q -10 -48 12 -64 q 12 -12 6 -26" fill="none" stroke="#a1662f" stroke-width="13" stroke-linecap="round"/>' +
+      '<g fill="#3fae6a">' +
+        '<path d="M168 146 q 26 -30 58 -12 q -18 26 -58 12 Z"/>' +
+        '<path d="M168 146 q -6 -34 -38 -34 q 4 30 38 34 Z"/>' +
+        '<path d="M168 146 q 0 -36 26 -46 q 6 30 -26 46 Z"/>' +
+        '<path d="M168 146 q -22 -18 -52 -6 q 18 24 52 6 Z"/>' +
+      '</g>' +
+      '<path d="M286 254 q -8 30 4 42 h 44 q 12 -12 4 -42 Z" fill="#a1662f"/>' +
+      '<path d="M282 258 h 66" stroke="#7c4a1e" stroke-width="5"/>' +
+      '<path d="M320 280 l 20 20 M340 280 l -20 20" stroke="#c2410c" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M300 168 q 40 20 84 0 q -8 20 -42 20 q -34 0 -42 -20 Z" fill="#a1662f"/>' +
+      '<path d="M340 168 v-58" stroke="#7c4a1e" stroke-width="4"/>' +
+      '<path d="M344 112 L344 156 L378 156 Z" fill="#ffffff"/>' +
+      '<path d="M336 116 L336 156 L308 156 Z" fill="#f8fafc"/>',
+    diffs: [
+      {x: 162, y: 166, r: 26,
+       a: '<g fill="#8a5a37" stroke="none"><circle cx="156" cy="164" r="8"/><circle cx="168" cy="172" r="7"/></g>',
+       b: '<g fill="#8a5a37" stroke="none"><circle cx="168" cy="172" r="7"/></g>'},
+      {x: 312, y: 262, r: 32,
+       a: '<g><path d="M280 252 q 34 -36 72 0 Z" fill="#8a5527"/><g fill="#fbbf24" stroke="none"><circle cx="300" cy="250" r="6"/><circle cx="318" cy="246" r="5"/><circle cx="332" cy="250" r="6"/><circle cx="310" cy="240" r="4"/></g></g>',
+       b: '<path d="M282 256 q 34 -18 70 0 Z" fill="#8a5527"/>'},
+      {x: 86, y: 96, r: 30,
+       a: '<g><ellipse cx="86" cy="98" rx="15" ry="11" fill="#ef4444"/><circle cx="98" cy="90" r="9" fill="#ef4444"/><path d="M104 90 l 11 4 l -11 4 Z" fill="#f59e0b"/><circle cx="99" cy="88" r="2.4" fill="#1e293b" stroke="none"/><path d="M74 92 q -14 -12 -18 0 q 10 10 18 6 Z" fill="#dc2626"/><path d="M74 106 l -8 12 M80 108 l -2 14 M86 108 l 5 12" stroke="#dc2626" stroke-width="3.6"/></g>',
+       b: '<g><ellipse cx="86" cy="98" rx="15" ry="11" fill="#34d399"/><circle cx="98" cy="90" r="9" fill="#34d399"/><path d="M104 90 l 11 4 l -11 4 Z" fill="#f59e0b"/><circle cx="99" cy="88" r="2.4" fill="#1e293b" stroke="none"/><path d="M74 92 q -14 -12 -18 0 q 10 10 18 6 Z" fill="#10b981"/><path d="M74 106 l -8 12 M80 108 l -2 14 M86 108 l 5 12" stroke="#10b981" stroke-width="3.6"/></g>'},
+      {x: 346, y: 100, r: 26,
+       a: '<path d="M346 88 h22 l -6 7 l 6 7 h -22 Z" fill="#f8fafc"/>',
+       b: '<path d="M346 88 h22 l -6 7 l 6 7 h -22 Z" fill="#1e293b"/>'}
+    ]
+  },
+
+  /* 19. 기차 여행 */
+  {
+    id: 'train', title: '기차 여행', emoji: '🚂',
+    base:
+      '<rect width="400" height="340" fill="#e3f4ff"/>' +
+      '<path d="M0 236 L72 138 L144 236 Z" fill="#7fa4c9"/>' +
+      '<path d="M58 162 L72 138 L86 162 q -14 7 -28 0 Z" fill="#ffffff"/>' +
+      '<path d="M120 236 L210 130 L300 236 Z" fill="#6b93b8"/>' +
+      '<path d="M194 158 L210 130 L226 158 q -16 7 -32 0 Z" fill="#ffffff"/>' +
+      '<rect y="236" width="400" height="104" fill="#a8dc7e"/>' +
+      '<g stroke="#b5835a" stroke-width="8"><path d="M10 290 v20"/><path d="M60 290 v20"/><path d="M110 290 v20"/><path d="M160 290 v20"/><path d="M210 290 v20"/><path d="M260 290 v20"/><path d="M310 290 v20"/><path d="M360 290 v20"/></g>' +
+      '<rect y="296" width="400" height="8" fill="#8a94a6"/>' +
+      '<rect x="52" y="196" width="110" height="68" rx="10" fill="#ef4444"/>' +
+      '<rect x="60" y="160" width="54" height="40" rx="8" fill="#b91c1c"/>' +
+      '<rect x="70" y="170" width="34" height="22" rx="4" fill="#bfe9ff"/>' +
+      '<rect x="130" y="156" width="22" height="44" rx="4" fill="#475569"/>' +
+      '<rect x="126" y="150" width="30" height="10" rx="4" fill="#334155"/>' +
+      '<circle cx="82" cy="266" r="16" fill="#334155"/><circle cx="82" cy="266" r="6" fill="#cbd5e1"/>' +
+      '<circle cx="136" cy="266" r="16" fill="#334155"/><circle cx="136" cy="266" r="6" fill="#cbd5e1"/>' +
+      '<rect x="180" y="204" width="94" height="62" rx="10" fill="#60a5fa"/>' +
+      '<rect x="288" y="204" width="92" height="62" rx="10" fill="#34d399"/>' +
+      '<circle cx="204" cy="266" r="13" fill="#334155"/><circle cx="204" cy="266" r="5" fill="#cbd5e1"/>' +
+      '<circle cx="252" cy="266" r="13" fill="#334155"/><circle cx="252" cy="266" r="5" fill="#cbd5e1"/>' +
+      '<circle cx="312" cy="266" r="13" fill="#334155"/><circle cx="312" cy="266" r="5" fill="#cbd5e1"/>' +
+      '<circle cx="358" cy="266" r="13" fill="#334155"/><circle cx="358" cy="266" r="5" fill="#cbd5e1"/>',
+    diffs: [
+      {x: 152, y: 116, r: 36,
+       a: '<g fill="#f8fafc" stroke="none"><circle cx="150" cy="128" r="13"/><circle cx="168" cy="104" r="10"/><circle cx="184" cy="80" r="8"/></g>',
+       b: '<g fill="#f8fafc" stroke="none"><circle cx="150" cy="128" r="13"/><circle cx="168" cy="104" r="10"/></g>'},
+      {x: 228, y: 228, r: 30,
+       a: '<g><rect x="196" y="216" width="26" height="24" rx="4" fill="#e0f2fe"/><rect x="234" y="216" width="26" height="24" rx="4" fill="#e0f2fe"/></g>',
+       b: '<rect x="234" y="216" width="26" height="24" rx="4" fill="#e0f2fe"/>'},
+      {x: 100, y: 62, r: 28,
+       a: '<g><ellipse cx="102" cy="64" rx="11" ry="8" fill="#60a5fa"/><path d="M94 62 q -10 -11 -15 0 q 8 8 15 3 Z" fill="#3b82f6"/><path d="M110 62 q 10 -11 15 0 q -8 8 -15 3 Z" fill="#3b82f6"/><path d="M112 64 l 9 3 l -9 3 Z" fill="#f59e0b"/><circle cx="107" cy="61" r="1.8" fill="#1e293b" stroke="none"/></g>',
+       b: ''},
+      {x: 328, y: 228, r: 42,
+       a: '<rect x="288" y="204" width="92" height="62" rx="10" fill="#34d399"/>',
+       b: '<rect x="288" y="204" width="92" height="62" rx="10" fill="#c084fc"/>'}
+    ]
+  },
+
+  /* 20. 크리스마스 */
+  {
+    id: 'xmas', title: '크리스마스', emoji: '🎄',
+    base:
+      '<rect width="400" height="340" fill="#1e3a5f"/>' +
+      '<path d="M0 288 q 100 -20 200 0 q 100 20 200 -8 V340 H0 Z" fill="#f1f9ff"/>' +
+      '<g fill="#ffffff" stroke="none"><circle cx="40" cy="46" r="2.4"/><circle cx="90" cy="92" r="2"/><circle cx="330" cy="46" r="2.2"/><circle cx="368" cy="120" r="2"/><circle cx="46" cy="180" r="1.8"/></g>' +
+      '<rect x="188" y="272" width="24" height="30" fill="#7c4a2d"/>' +
+      '<path d="M200 96 L264 200 H136 Z" fill="#2f8f6a"/>' +
+      '<path d="M200 148 L280 250 H120 Z" fill="#2f8f6a"/>' +
+      '<path d="M200 196 L292 288 H108 Z" fill="#2f8f6a"/>' +
+      '<g fill="#ffffff" stroke="none" opacity=".9"><circle cx="176" cy="126" r="3"/><circle cx="228" cy="140" r="3"/><circle cx="150" cy="176" r="3"/><circle cx="248" cy="186" r="3"/><circle cx="130" cy="238" r="3"/><circle cx="268" cy="244" r="3"/></g>' +
+      '<circle cx="62" cy="64" r="20" fill="#fef3c7" opacity=".95"/>' +
+      '<g stroke="none"><circle cx="186" cy="144" r="5" fill="#f472b6"/><circle cx="224" cy="168" r="5" fill="#60a5fa"/><circle cx="146" cy="216" r="5" fill="#fde047"/><circle cx="252" cy="228" r="5" fill="#f472b6"/><circle cx="196" cy="266" r="5" fill="#60a5fa"/><circle cx="122" cy="264" r="5" fill="#fde047"/></g>' +
+      '<rect x="130" y="286" width="46" height="34" rx="6" fill="#ef4444"/>' +
+      '<rect x="248" y="290" width="40" height="30" rx="6" fill="#60a5fa"/>' +
+      '<g fill="#fde68a" stroke="none"><circle cx="172" cy="172" r="4"/><circle cx="232" cy="196" r="4"/><circle cx="158" cy="252" r="4"/><circle cx="244" cy="262" r="4"/></g>',
+    diffs: [
+      {x: 200, y: 80, r: 26,
+       a: '<path d="M200 60 l 7 15 l 16 2 l -12 11 l 3 16 l -14 -8 l -14 8 l 3 -16 l -12 -11 l 16 -2 Z" fill="#fde047"/>',
+       b: '<path d="M200 60 l 7 15 l 16 2 l -12 11 l 3 16 l -14 -8 l -14 8 l 3 -16 l -12 -11 l 16 -2 Z" fill="#f472b6"/>'},
+      {x: 214, y: 216, r: 26,
+       a: '<circle cx="214" cy="216" r="9" fill="#ef4444"/>',
+       b: '<circle cx="214" cy="216" r="9" fill="#38bdf8"/>'},
+      {x: 152, y: 300, r: 26,
+       a: '<g><path d="M153 286 v34 M130 296 h46" stroke="#fde047" stroke-width="7"/><path d="M140 296 q 12 -12 24 0" fill="none" stroke="#fde047" stroke-width="6"/></g>',
+       b: ''},
+      {x: 342, y: 266, r: 30,
+       a: '<g><path d="M328 292 v-44 a 14 14 0 0 1 28 0 v10" fill="none" stroke="#ef4444" stroke-width="12"/><path d="M328 292 v-44 a 14 14 0 0 1 28 0 v10" fill="none" stroke="#ffffff" stroke-width="12" stroke-dasharray="5 10"/></g>',
+       b: ''}
+    ]
+  }
   ];
 
   var DF = { i: 0, stage: null, found: [], hintTimer: null, lock: false };
@@ -5454,6 +6022,7 @@
     for(var i = 0; i < DIFF_SCENES.length; i++){
       var st = DIFF_SCENES[i];
       html += '<button class="dpcard" data-di="' + i + '" aria-label="' + st.title + ' 틀린 그림 찾기 시작">' +
+        '<span class="dpnum">' + (i + 1) + '</span>' +
         '<span class="dpthumb">' + dfSvg(st, 'a') + '</span>' +
         '<span class="dpmeta">' +
           '<span class="dpname">' + st.emoji + ' ' + st.title + '</span>' +
@@ -5461,6 +6030,8 @@
         '</span></button>';
     }
     gDiffGrid.innerHTML = html;
+    var hint = document.getElementById('gDiffHintText');
+    if(hint) hint.textContent = '모두 ' + DIFF_SCENES.length + '가지! 찾고 싶은 그림을 톡 눌러요.';
   }
 
   /* 플레이 중 '그림' 버튼 → 목록으로. 바로 밑에 목록이 쌓여 있으면 그 칸으로 되돌아가고,
